@@ -20,6 +20,4 @@ export const INDEXABLE_PATHS: readonly string[] = [
   ROUTES.caseStudy,
   ROUTES.contact,
   ROUTES.privacy,
-  ROUTES.docs,
-  ROUTES.docsApi,
 ];

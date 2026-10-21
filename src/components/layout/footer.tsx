@@ -268,9 +268,6 @@ export function Footer() {
               2026 © Aarjav Infotech. All rights reserved
             </p>
             <div className="order-1 flex flex-wrap items-center justify-center gap-4 sm:order-2 sm:gap-5">
-              <Link href="/docs" className="transition hover:text-white">
-                Developer resources
-              </Link>
               <Link href="/privacy" className="transition hover:text-white">
                 Privacy policy
               </Link>

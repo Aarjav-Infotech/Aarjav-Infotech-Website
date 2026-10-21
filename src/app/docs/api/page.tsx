@@ -10,6 +10,7 @@ export const metadata: Metadata = createMetadata({
   description:
     "Aarjav Infotech developer documentation — MCP tools, OpenAPI, and Web3Forms contact intake.",
   path: ROUTES.docsApi,
+  noIndex: true,
 });
 
 export default function DocsApiPage() {

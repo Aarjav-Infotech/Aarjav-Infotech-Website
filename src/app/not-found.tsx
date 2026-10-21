@@ -8,7 +8,6 @@ const recoveryLinks = [
   { href: ROUTES.home, label: "Home" },
   { href: ROUTES.llms, label: "llms.txt" },
   { href: "/sitemap.xml", label: "Sitemap" },
-  { href: ROUTES.docs, label: "Developer docs" },
   { href: ROUTES.about, label: "About" },
   { href: ROUTES.contact, label: "Contact" },
   { href: ROUTES.privacy, label: "Privacy" },
@@ -45,9 +44,6 @@ export default function NotFound() {
                   ? " — when to use Aarjav Infotech and curated index"
                   : null}
                 {link.href === "/sitemap.xml" ? " — full URL list" : null}
-                {link.href === ROUTES.docs
-                  ? " — OpenAPI, MCP, API overview"
-                  : null}
               </li>
             ))}
           </ul>

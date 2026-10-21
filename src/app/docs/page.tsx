@@ -10,6 +10,7 @@ export const metadata: Metadata = createMetadata({
   description:
     "Aarjav Infotech developer resources — API docs, OpenAPI specification, MCP server, llms.txt, and markdown content negotiation.",
   path: ROUTES.docs,
+  noIndex: true,
 });
 
 const resources = [
