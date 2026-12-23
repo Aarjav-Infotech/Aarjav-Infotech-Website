@@ -75,7 +75,7 @@ export default function ConnectedEcosystemSection({
   bannerTitle = "One connected foundation for every diamond operation.",
   bannerSubtitle = "Simplify complexity. Connect everything. Grow without limits.",
   bannerButtonText = "Explore Platform",
-  bannerButtonLink = "/platform",
+  bannerButtonLink = "/contact",
   serverImage = asset("/images/ecosystem.svg"),
 }: ConnectedEcosystemSectionProps) {
   return (

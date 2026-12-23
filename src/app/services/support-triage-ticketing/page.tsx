@@ -9,13 +9,13 @@ export const metadata: Metadata = {
     title: "Support Triage & Ticketing",
     description:
       "Automate support triage and ticketing workflows with intelligent AI categorization and routing.",
-    path: "/services/support-triage",
+    path: "/services/support-triage-ticketing",
   }),
   openGraph: {
     title: "Support Triage & Ticketing | Aarjav Infotech",
     description:
       "Automate support triage and ticketing workflows with intelligent AI categorization and routing.",
-    url: "/services/support-triage",
+    url: "/services/support-triage-ticketing",
     images: [
       {
         url: asset("/images/support-triage-and-ticketing.png"),

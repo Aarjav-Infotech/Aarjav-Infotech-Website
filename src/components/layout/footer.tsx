@@ -271,12 +271,6 @@ export function Footer() {
               <Link href="/privacy" className="transition hover:text-white">
                 Privacy policy
               </Link>
-              <Link
-                href="/cookie-policy"
-                className="transition hover:text-white"
-              >
-                Cookie policy
-              </Link>
             </div>
           </div>
 

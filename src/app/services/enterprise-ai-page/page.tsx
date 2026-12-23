@@ -9,13 +9,13 @@ export const metadata: Metadata = {
     title: "Enterprise AI Ecosystem",
     description:
       "Build robust, secure, and production-grade enterprise AI ecosystems with custom integrations.",
-    path: "/services/enterprise-ai-ecosystem",
+    path: "/services/enterprise-ai-page",
   }),
   openGraph: {
     title: "Enterprise AI Ecosystem | Aarjav Infotech",
     description:
       "Build robust, secure, and production-grade enterprise AI ecosystems with custom integrations.",
-    url: "/services/enterprise-ai-ecosystem",
+    url: "/services/enterprise-ai-page",
     images: [
       {
         url: asset("/images/enterprise-ai-ecosystem.png"),
