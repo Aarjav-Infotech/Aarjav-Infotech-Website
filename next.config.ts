@@ -19,6 +19,23 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "framer-motion"],
     optimizeCss: false,
   },
+  async redirects() {
+    // Old URLs previously published as canonicals; none of them had a page.
+    return [
+      { source: "/blog", destination: "/articles", permanent: true },
+      { source: "/case-studies", destination: "/case-study", permanent: true },
+      {
+        source: "/services/enterprise-ai-ecosystem",
+        destination: "/services/enterprise-ai-page",
+        permanent: true,
+      },
+      {
+        source: "/services/support-triage",
+        destination: "/services/support-triage-ticketing",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     // Ensure Accept is always part of Vary for content negotiation caches.
     // Next may also set RSC vary tokens; CDNs typically merge Vary values.

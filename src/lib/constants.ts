@@ -34,7 +34,7 @@ export const NAV_LINKS = [
   { href: "/ai-services", label: "AI Services", hasDropdown: true },
   { href: "/digital-products", label: "Digital Products", hasDropdown: true },
   { href: "/industries", label: "Industries", hasDropdown: true },
-  { href: "/case-studies", label: "Case Studies" },
+  { href: "/case-study", label: "Case Studies" },
   { href: "/about", label: "About", hasDropdown: true },
 ] as const;
 

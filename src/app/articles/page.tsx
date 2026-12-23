@@ -19,13 +19,13 @@ export async function generateMetadata({
         title: `Article #${id} | Blog & Insights`,
         description:
           "Read the latest article and insights from Aarjav Infotech.",
-        path: `/blog?id=${id}`,
+        path: `/articles?id=${id}`,
       }),
       openGraph: {
         title: `Article #${id} | Blog & Insights`,
         description:
           "Read the latest article and insights from Aarjav Infotech.",
-        url: `/blog?id=${id}`,
+        url: `/articles?id=${id}`,
         images: [
           {
             url: asset("/images/blog-and-insight.png"), // Or article.coverImage if available
@@ -44,13 +44,13 @@ export async function generateMetadata({
       title: "Blog & Insights",
       description:
         "Explore the latest insights, engineering perspectives, and updates on enterprise AI from Aarjav Infotech.",
-      path: "/blog",
+      path: "/articles",
     }),
     openGraph: {
       title: "Blog & Insights | Aarjav Infotech",
       description:
         "Explore the latest insights, engineering perspectives, and updates on enterprise AI from Aarjav Infotech.",
-      url: "/blog",
+      url: "/articles",
       images: [
         {
           url: asset("/images/Blog-&-Insight.png"),

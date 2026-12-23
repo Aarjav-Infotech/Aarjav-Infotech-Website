@@ -9,13 +9,13 @@ export const metadata: Metadata = {
     title: "Case Studies",
     description:
       "Discover how we help enterprises transform workflows and implement scalable AI solutions successfully.",
-    path: "/case-studies",
+    path: "/case-study",
   }),
   openGraph: {
     title: "Case Studies | Aarjav Infotech",
     description:
       "Discover how we help enterprises transform workflows and implement scalable AI solutions successfully.",
-    url: "/case-studies",
+    url: "/case-study",
     images: [
       {
         url: asset("/images/case-study.png"),
