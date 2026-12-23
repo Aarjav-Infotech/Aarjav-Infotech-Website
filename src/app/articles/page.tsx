@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ArticleDetail from "@/features/articles/article-detail";
+import { getArticle } from "@/features/articles/articles-data";
 import ArticlesContent from "@/features/articles/articles-content";
 import { createMetadata } from "@/lib/metadata";
 import { asset } from "@/lib/cdn";
@@ -14,24 +15,25 @@ export async function generateMetadata({
   const { id } = await searchParams;
 
   if (id) {
+    const article = getArticle(Number(id));
+    const base = createMetadata({
+      title: article.title,
+      description: article.description,
+      path: `/articles?id=${article.id}`,
+    });
+
     return {
-      ...createMetadata({
-        title: `Article #${id} | Blog & Insights`,
-        description:
-          "Read the latest article and insights from Aarjav Infotech.",
-        path: `/articles?id=${id}`,
-      }),
+      ...base,
+      // Article titles are long enough that the brand suffix would be cut off.
+      title: { absolute: article.title },
       openGraph: {
-        title: `Article #${id} | Blog & Insights`,
-        description:
-          "Read the latest article and insights from Aarjav Infotech.",
-        url: `/articles?id=${id}`,
+        ...base.openGraph,
         images: [
           {
-            url: asset("/images/blog-and-insight.png"), // Or article.coverImage if available
+            url: asset("/images/blog-and-insight.png"),
             width: 1200,
             height: 630,
-            alt: `Article #${id} - Aarjav Infotech`,
+            alt: `${article.title} - Aarjav Infotech`,
           },
         ],
       },
