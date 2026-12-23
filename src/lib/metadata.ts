@@ -30,10 +30,13 @@ export function createMetadata({
     metadataBase: new URL(APP_URL),
     alternates: {
       canonical: url,
-      types: {
-        "text/markdown":
-          path === "/" || path === "" ? "/index.md" : `${path}.md`,
-      },
+      // ".md" siblings exist per path, not per query string.
+      ...(!path.includes("?") && {
+        types: {
+          "text/markdown":
+            path === "/" || path === "" ? "/index.md" : `${path}.md`,
+        },
+      }),
     },
     openGraph: {
       type: "website",
