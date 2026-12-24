@@ -406,7 +406,7 @@ export function Navbar() {
                       <Link
                         href={
                           activeMegaMenu === "Digital Products"
-                            ? "/our-products/vani-sahay"
+                            ? "/our-products/dhvanee"
                             : activeMegaMenu === "AI Services"
                               ? "/services"
                               : "/case-study"
@@ -425,7 +425,7 @@ export function Navbar() {
                         <div className="mt-3">
                           <h4 className="text-sm font-bold text-slate-900 group-hover/preview:text-blue-600">
                             {activeMegaMenu === "Digital Products"
-                              ? "Vani Sahay Overview"
+                              ? "Dhvanee Overview"
                               : activeMegaMenu === "AI Services"
                                 ? "Platform Overview"
                                 : "Industry Success Stories"}

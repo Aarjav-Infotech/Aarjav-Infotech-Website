@@ -10,6 +10,8 @@ export const INDEXABLE_PATHS: readonly string[] = [
   "/services/ai-document-processing",
   "/services/ai-voice-agent",
   "/services/enterprise-ai-page",
+  "/our-products/dhvanee",
+  "/our-products/heeraone",
   "/industries/banking",
   "/industries/insurance",
   "/industries/healthcare",
