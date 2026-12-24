@@ -1,3 +1,5 @@
+import type { ArticleData } from "@/features/articles/articles-data";
+import { asset } from "./cdn";
 import {
   APP_DESCRIPTION,
   APP_NAME,
@@ -6,6 +8,8 @@ import {
   SOCIAL_LINKS,
 } from "./constants";
 import { SITE_FAQS } from "./faqs";
+
+const absoluteAsset = (path: string) => new URL(asset(path), APP_URL).href;
 
 const postalAddress = {
   "@type": "PostalAddress",
@@ -24,8 +28,8 @@ export function getOrganizationJsonLd() {
     legalName: "Aarjav Infotech",
     url: APP_URL,
     description: APP_DESCRIPTION,
-    logo: `${APP_URL}/svg/logo.svg`,
-    image: `${APP_URL}/images/hero-background.png`,
+    logo: absoluteAsset("/images/logo.png"),
+    image: absoluteAsset("/images/fallback-og.png"),
     email: CONTACT_INFO.email,
     telephone: CONTACT_INFO.phone,
     ...(SOCIAL_LINKS.linkedin || SOCIAL_LINKS.twitter
@@ -94,5 +98,26 @@ export function getFaqJsonLd() {
         text: faq.answer,
       },
     })),
+  };
+}
+
+export function getArticleJsonLd(article: ArticleData) {
+  const publisher = {
+    "@type": "Organization",
+    name: APP_NAME,
+    url: APP_URL,
+    logo: absoluteAsset("/images/logo.png"),
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: article.title,
+    description: article.description,
+    image: absoluteAsset("/images/blog-and-insight.png"),
+    datePublished: new Date(`${article.date} UTC`).toISOString().slice(0, 10),
+    author: publisher,
+    publisher,
+    mainEntityOfPage: `${APP_URL}/articles?id=${article.id}`,
   };
 }

@@ -54,6 +54,33 @@ function YoutubeIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
+// The navbar menus only render these links after a click, so crawlers rely on
+// the footer to find these pages.
+const FOOTER_LINK_GROUPS = [
+  {
+    title: "Industries",
+    links: [
+      { label: "Banking", href: "/industries/banking" },
+      { label: "Insurance", href: "/industries/insurance" },
+      { label: "Healthcare", href: "/industries/healthcare" },
+      { label: "Government", href: "/industries/government" },
+      { label: "Real Estate", href: "/industries/real-estate" },
+      { label: "Industrial", href: "/industries/industrial" },
+      { label: "Enterprise", href: "/industries/enterprise" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About Us", href: "/about" },
+      { label: "Services", href: "/services" },
+      { label: "Case Studies", href: "/case-study" },
+      { label: "Articles", href: "/articles" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+];
+
 export function Footer() {
   return (
     <footer className="w-full bg-white px-3 py-6 sm:px-6 lg:px-8">
@@ -96,7 +123,7 @@ export function Footer() {
             </div>
 
             {/* Right Column: Navigation Columns */}
-            <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-20 lg:col-span-7 lg:pl-0">
+            <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-x-20 sm:gap-y-10 lg:col-span-7 lg:pl-0">
               {/* Services */}
               <div className="flex flex-col gap-2">
                 <h4 className="text-sm font-semibold text-slate-300 sm:text-base">
@@ -157,7 +184,7 @@ export function Footer() {
                       href="/our-products/dhvanee"
                       className="transition hover:text-white"
                     >
-                      AI Voice Agent Deployment
+                      Dhvanee: AI Fraud Protection
                     </Link>
                   </li>
                   <li>
@@ -165,7 +192,7 @@ export function Footer() {
                       href="/our-products/heeraone"
                       className="transition hover:text-white"
                     >
-                      AI Diamond Stock Market Management
+                      HeeraOne: Diamond ERP
                     </Link>
                   </li>
                   <li>
@@ -202,6 +229,26 @@ export function Footer() {
                   </li>
                 </ul>
               </div>
+
+              {FOOTER_LINK_GROUPS.map((group) => (
+                <div key={group.title} className="flex flex-col gap-2">
+                  <h4 className="text-sm font-semibold text-slate-300 sm:text-base">
+                    {group.title}
+                  </h4>
+                  <ul className="mt-1 space-y-2 text-xs text-slate-200 sm:text-sm">
+                    {group.links.map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          className="transition hover:text-white"
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
 
               {/* Social Section */}
               <div className="col-span-2 flex flex-col gap-2 sm:col-span-1">
@@ -250,7 +297,7 @@ export function Footer() {
           </div>
 
           {/* Large Watermark Text Background */}
-          <div className="absolute top-65 right-0 left-0 hidden items-center justify-center overflow-hidden opacity-[0.06] md:flex">
+          <div className="absolute right-0 bottom-12 left-0 hidden items-center justify-center overflow-hidden opacity-[0.06] md:flex">
             <span
               className="font-extrabold whitespace-nowrap text-white uppercase"
               style={{

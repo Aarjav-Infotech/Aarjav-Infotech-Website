@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 
 import { appendVaryAccept, preferredType } from "@/lib/accept";
 import { APP_URL } from "@/lib/constants";
+import { getMarkdownForPath } from "@/lib/markdown-content";
 import { getSeoRedirectUrl } from "@/lib/seo";
 
 function isStaticAsset(pathname: string): boolean {
@@ -87,11 +88,12 @@ export function middleware(req: NextRequest) {
     "Vary",
     "Accept, Accept-Encoding, rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
   );
-  const mdPath = pathname === "/" ? "/index.md" : `${pathname}.md`;
-  res.headers.append(
-    "Link",
-    `<${mdPath}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"`,
-  );
+  const links = ['</llms.txt>; rel="describedby"'];
+  if (getMarkdownForPath(pathname)) {
+    const mdPath = pathname === "/" ? "/index.md" : `${pathname}.md`;
+    links.unshift(`<${mdPath}>; rel="alternate"; type="text/markdown"`);
+  }
+  res.headers.append("Link", links.join(", "));
   return res;
 }
 

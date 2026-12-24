@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { motion, type Variants } from "framer-motion";
@@ -43,30 +44,18 @@ export function FeaturedWorksSection() {
   const projectDetailsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (requestedId) {
-      const match = getCaseStudy(requestedId);
-      if (match) {
-        setSelectedCase(match);
-        setTimeout(() => {
-          projectDetailsRef.current?.scrollIntoView({
-            behavior: "smooth",
-            block: "center",
-          });
-        }, 100);
-      }
-    }
-  }, [requestedId]);
+    const match = getCaseStudy(requestedId) ?? null;
+    setSelectedCase(match);
+    if (!match) return;
 
-  const handleSelectCase = (item: CaseStudyItem) => {
-    setSelectedCase(item);
-    router.replace(`/case-study?id=${item.id}`, { scroll: false });
-    setTimeout(() => {
+    const timer = setTimeout(() => {
       projectDetailsRef.current?.scrollIntoView({
         behavior: "smooth",
         block: "center",
       });
-    }, 60);
-  };
+    }, 100);
+    return () => clearTimeout(timer);
+  }, [requestedId]);
 
   const handleBackToList = () => {
     setSelectedCase(null);
@@ -350,16 +339,15 @@ export function FeaturedWorksSection() {
                 </div>
 
                 <div className="pt-6">
-                  <motion.button
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    type="button"
-                    onClick={() => handleSelectCase(item)}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border-b bg-[#d6d6d666] px-4 py-2 font-bold text-black shadow-[0_4px_0_#d8dbe0,0_10px_20px_rgba(0,0,0,0.12),0_4px_6px_rgba(0,0,0,0.06)] transition-colors hover:bg-white active:translate-y-[2px] active:shadow-[0_2px_0_#d8dbe0,0_4px_8px_rgba(0,0,0,0.1)] sm:gap-2.5 sm:px-6 sm:py-2.5 sm:text-base"
+                  <Link
+                    href={`/case-study?id=${item.id}`}
+                    scroll={false}
+                    aria-label={`Read more about ${item.title}`}
+                    className="inline-flex items-center gap-2 rounded-full border-b bg-[#d6d6d666] px-4 py-2 font-bold text-black shadow-[0_4px_0_#d8dbe0,0_10px_20px_rgba(0,0,0,0.12),0_4px_6px_rgba(0,0,0,0.06)] transition-colors transition-transform hover:scale-[1.02] hover:bg-white active:translate-y-[2px] active:scale-[0.98] active:shadow-[0_2px_0_#d8dbe0,0_4px_8px_rgba(0,0,0,0.1)] sm:gap-2.5 sm:px-6 sm:py-2.5 sm:text-base"
                   >
                     <span>Read More</span>
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                  </motion.button>
+                  </Link>
                 </div>
               </motion.div>
             </motion.div>

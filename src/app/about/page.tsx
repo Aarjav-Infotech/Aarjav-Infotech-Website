@@ -35,7 +35,7 @@ export default function AboutPage() {
     <main id="main-content">
       <JsonLd data={getOrganizationJsonLd()} />
       <section className="sr-only" data-agent-content="true">
-        <h1>About Aarjav Infotech — AI-native enterprise automation partner</h1>
+        <h2>About Aarjav Infotech — AI-native enterprise automation partner</h2>
         <p>
           Aarjav Infotech is an AI-native agency based in Surat, Gujarat, India.
           We build human-centered AI solutions that transform workflows, enhance

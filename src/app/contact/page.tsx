@@ -32,17 +32,16 @@ export default function ContactPage() {
   return (
     <main id="main-content">
       <section className="sr-only" data-agent-content="true">
-        <h1>Contact Aarjav Infotech — Talk to solution engineers</h1>
+        <h2>Contact Aarjav Infotech — Talk to solution engineers</h2>
         <p>
           Connect with Aarjav Infotech solution engineers to automate and scale
           enterprise workflows with secure AI agents, document processing, and
           voice AI. Email {CONTACT_INFO.email}, phone {CONTACT_INFO.phone},
           address {CONTACT_INFO.address}. Book a discovery call when you have a
-          discovery call when you have a concrete workflow to automate, a
-          compliance constraint to satisfy, or an existing AI pilot that needs
-          to harden for production. Please include your industry, systems of
-          record, and success metrics so we can route you to the right
-          engineering pod at Aarjav Infotech.
+          concrete workflow to automate, a compliance constraint to satisfy, or
+          an existing AI pilot that needs to harden for production. Please
+          include your industry, systems of record, and success metrics so we
+          can route you to the right engineering pod at Aarjav Infotech.
         </p>
       </section>
       <ContactFeature />
