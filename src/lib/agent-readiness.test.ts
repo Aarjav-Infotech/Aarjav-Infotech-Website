@@ -203,9 +203,9 @@ describe("metadata", () => {
     };
     assert.equal(og.type, "website");
     assert.ok(Array.isArray(og.images) && og.images.length > 0);
-    assert.equal(og.images[0]?.url, "/images/opengraph/home-opengraph.png");
+    assert.equal(og.images[0]?.url, "/images/fallback-og.png");
     assert.equal(og.images[0]?.width, 1200);
-    assert.equal(og.images[0]?.height, 600);
+    assert.equal(og.images[0]?.height, 630);
   });
 
   it("uses page-specific opengraph images when available", () => {
@@ -213,25 +213,53 @@ describe("metadata", () => {
     const contactOg = contact.openGraph as {
       images?: { url?: string }[];
     };
-    assert.equal(
-      contactOg.images?.[0]?.url,
-      "/images/opengraph/Contact%20Us.png",
-    );
+    assert.equal(contactOg.images?.[0]?.url, "/images/contact-us.png");
 
     const voice = createMetadata({ path: "/services/ai-voice-agent" });
     const voiceOg = voice.openGraph as { images?: { url?: string }[] };
     assert.equal(
       voiceOg.images?.[0]?.url,
-      "/images/opengraph/AI%20Voice%20Agent%20Deployment.png",
+      "/images/ai-voice-agent-deployment.png",
     );
   });
 
-  it("falls back to home opengraph for pages without a dedicated asset", () => {
+  it("falls back to the default share image for pages without a dedicated asset", () => {
     const banking = getOpenGraphImageForPath("/industries/banking");
-    assert.equal(banking.url, "/images/opengraph/home-opengraph.png");
+    assert.equal(banking.url, "/images/fallback-og.png");
 
     const services = getOpenGraphImageForPath("/services");
-    assert.equal(services.url, "/images/opengraph/home-opengraph.png");
+    assert.equal(services.url, "/images/fallback-og.png");
+  });
+});
+
+describe("articles", () => {
+  it("use a search title that differs from the H1", async () => {
+    const { articlesDataset } =
+      await import("../features/articles/articles-data.ts");
+    for (const article of Object.values(articlesDataset)) {
+      assert.notEqual(article.seoTitle, article.title);
+    }
+  });
+});
+
+describe("markdown alternates", () => {
+  it("are only advertised for pages that have a markdown copy", () => {
+    const types = (path: string) => createMetadata({ path }).alternates?.types;
+    assert.deepEqual(types("/about"), { "text/markdown": "/about.md" });
+    assert.deepEqual(types("/"), { "text/markdown": "/index.md" });
+    assert.equal(types("/industries/banking"), undefined);
+    assert.equal(types("/articles?id=1"), undefined);
+  });
+});
+
+describe("sitemap", () => {
+  it("lists every article and case study once and no noindex page", async () => {
+    const { getSitemapEntries } = await import("./site-pages.ts");
+    const paths = getSitemapEntries().map((entry) => entry.path);
+    assert.equal(new Set(paths).size, paths.length);
+    assert.ok(paths.includes("/articles?id=1"));
+    assert.ok(paths.includes("/case-study?id=glamora-jewels"));
+    assert.equal(paths.includes("/coming-soon"), false);
   });
 });
 

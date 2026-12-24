@@ -3,6 +3,8 @@ import { asset } from "@/lib/cdn";
 export interface ArticleData {
   id: number;
   title: string;
+  /** Browser/search title. Must differ from `title`, which is the page H1. */
+  seoTitle: string;
   /** Meta description: unique per article, roughly 120-155 characters. */
   description: string;
   date: string;
@@ -17,6 +19,7 @@ export const articlesDataset: Record<number, ArticleData> = {
   1: {
     id: 1,
     title: "LLM Agnostic Solutions: The 2026 Enterprise AI Guide",
+    seoTitle: "LLM-Agnostic AI Architecture for Enterprises",
     description:
       "Learn how an LLM-agnostic architecture lets enterprises match the right AI model to each workflow without rebuilding their technology stack.",
     date: "August 24, 2026",
@@ -35,6 +38,7 @@ export const articlesDataset: Record<number, ArticleData> = {
   2: {
     id: 2,
     title: "Snowflake Cortex Alternative: 2026 Evaluation Framework",
+    seoTitle: "How to Evaluate Snowflake Cortex Alternatives",
     description:
       "Comparing Snowflake Cortex alternatives? Use this framework to evaluate model flexibility, data integration, security, and long-term scalability.",
     date: "May 16, 2026",
@@ -53,6 +57,7 @@ export const articlesDataset: Record<number, ArticleData> = {
   3: {
     id: 3,
     title: "Multi-agent vs single-agent AI systems: 2026 decision guide",
+    seoTitle: "Single-Agent or Multi-Agent AI: How to Choose",
     description:
       "Single-agent or multi-agent AI? Compare architecture, coordination, scalability, and complexity to choose the right system for your workflow.",
     date: "April 7, 2026",

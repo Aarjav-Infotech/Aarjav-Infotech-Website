@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { APP_DESCRIPTION, APP_NAME, APP_URL, canonicalUrl } from "./constants";
+import { getMarkdownForPath } from "./markdown-content";
 import { getOpenGraphImageForPath } from "./opengraph-images";
 
 export interface PageMetadataOptions {
@@ -30,8 +31,8 @@ export function createMetadata({
     metadataBase: new URL(APP_URL),
     alternates: {
       canonical: url,
-      // ".md" siblings exist per path, not per query string.
-      ...(!path.includes("?") && {
+      // Only some pages have a ".md" copy; linking the rest gives crawlers 404s.
+      ...(getMarkdownForPath(path) && {
         types: {
           "text/markdown":
             path === "/" || path === "" ? "/index.md" : `${path}.md`,

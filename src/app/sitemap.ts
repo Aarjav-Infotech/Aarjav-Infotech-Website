@@ -1,20 +1,12 @@
 import type { MetadataRoute } from "next";
 
-import { ROUTES, canonicalUrl } from "@/lib/constants";
-import { INDEXABLE_PATHS } from "@/lib/site-pages";
+import { canonicalUrl } from "@/lib/constants";
+import { getSitemapEntries } from "@/lib/site-pages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
-  return INDEXABLE_PATHS.map((path) => ({
-    url: canonicalUrl(path),
-    lastModified,
-    changeFrequency: "monthly" as const,
-    priority:
-      path === ROUTES.home
-        ? 1
-        : path === ROUTES.services || path === ROUTES.caseStudy
-          ? 0.9
-          : 0.8,
+  return getSitemapEntries().map(({ path, lastModified }) => ({
+    // Internal links to the home page use "/", so list it in the same form.
+    url: path === "/" ? `${canonicalUrl(path)}/` : canonicalUrl(path),
+    ...(lastModified && { lastModified }),
   }));
 }

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import ArticleDetail from "@/features/articles/article-detail";
 import { getArticle } from "@/features/articles/articles-data";
 import ArticlesContent from "@/features/articles/articles-content";
+import { JsonLd } from "@/components/common/json-ld";
+import { getArticleJsonLd } from "@/lib/json-ld";
 import { createMetadata } from "@/lib/metadata";
 import { asset } from "@/lib/cdn";
 
@@ -17,15 +19,13 @@ export async function generateMetadata({
   if (id) {
     const article = getArticle(Number(id));
     const base = createMetadata({
-      title: article.title,
+      title: article.seoTitle,
       description: article.description,
       path: `/articles?id=${article.id}`,
     });
 
     return {
       ...base,
-      // Article titles are long enough that the brand suffix would be cut off.
-      title: { absolute: article.title },
       openGraph: {
         ...base.openGraph,
         images: [
@@ -55,7 +55,7 @@ export async function generateMetadata({
       url: "/articles",
       images: [
         {
-          url: asset("/images/Blog-&-Insight.png"),
+          url: asset("/images/blog-and-insight.png"),
           width: 1200,
           height: 630,
           alt: "Blog & Insights - Aarjav Infotech",
@@ -71,7 +71,13 @@ export default async function ArticlesPage({
   const { id } = await searchParams;
 
   if (id) {
-    return <ArticleDetail id={Number(id)} />;
+    const article = getArticle(Number(id));
+    return (
+      <>
+        <JsonLd data={getArticleJsonLd(article)} />
+        <ArticleDetail id={article.id} />
+      </>
+    );
   }
 
   return <ArticlesContent />;
